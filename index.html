@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PVS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --nv-primary: #76b900;
+  --nv-primary-dark: #5a8d00;
+  --nv-green-pale: #bff230;
+
+  --nv-canvas: #ffffff;
+  --nv-soft: #f7f7f7;
+  --nv-dark: #000000;
+  --nv-elevated: #1a1a1a;
+  --nv-hairline: #cccccc;
+  --nv-hairline-strong: #5e5e5e;
+
+  --nv-ink: #000000;
+  --nv-body: #1a1a1a;
+  --nv-mute: #757575;
+  --nv-stone: #898989;
+  --nv-ash: #a7a7a7;
+  --nv-link-blue: #0046a4;
+
+  --nv-font: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+.nv-root {
+  background-color: var(--nv-canvas);
+  color: var(--nv-ink);
+  font-family: var(--nv-font);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+.nv-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1280px) {
+  .nv-container {
+    padding: 0 48px;
+  }
+}
+
+.nv-display-xl {
+  font-size: clamp(32px, 4.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.nv-display-lg {
+  font-size: clamp(28px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--nv-ink);
+}
+
+.nv-btn-primary {
+  background-color: var(--nv-primary);
+  color: #000000;
+  border: 2px solid var(--nv-primary);
+  border-radius: 2px;
+  height: 44px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nv-btn-primary:hover,
+.nv-btn-primary:active {
+  background-color: var(--nv-primary-dark);
+  border-color: var(--nv-primary-dark);
+  color: #ffffff;
+}
+
+.nv-btn-outline-dark {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nv-card {
+  position: relative;
+  background-color: var(--nv-canvas);
+  border: 1px solid var(--nv-hairline);
+  border-radius: 2px;
+  padding: 24px;
+}
+
+.nv-corner-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background-color: var(--nv-primary);
+}
+
+.nv-badge-tag {
+  background-color: var(--nv-soft);
+  color: var(--nv-body);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nv-pill-tab {
+  border-radius: 2px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--nv-hairline);
+  cursor: pointer;
+}
+
+.nv-input {
+  width: 100%;
+  height: 44px;
+  background-color: var(--nv-canvas);
+  color: var(--nv-ink);
+  border: 1px solid var(--nv-hairline);
+  border-radius: 2px;
+  padding: 0 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.nv-input:focus {
+  border: 2px solid var(--nv-primary);
+}
+
+.nv-hero-grid-bg {
+  background-color: #050505;
+  background-image:
+    linear-gradient(to right, rgba(118, 185, 0, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 185, 0, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.nv-link-inline {
+  color: var(--nv-link-blue);
+  text-decoration: underline;
+}
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--nv-canvas); color: var(--nv-ink); font-family: var(--nv-font); }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .nv-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .nv-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .nv-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .nv-hero-split { display: grid; grid-template-columns: 8fr 4fr; gap: 36px; align-items: center; }
+  .nv-contact-split { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .nv-grid-2, .nv-grid-3, .nv-grid-4, .nv-hero-split, .nv-contact-split { grid-template-columns: 1fr; } .nv-nav { display: none !important; } }</style>
+</head>
+<body>
+  <div style="background:#000;color:#fff;min-height:32px;padding:6px 0;border-bottom:1px solid #1a1a1a;font-size:12px;"><div class="nv-container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:12px;color:#a7a7a7;"></div><div style="display:flex;align-items:center;gap:16px;"><a href="mailto:alvashms@gmail.com" style="color:rgba(255,255,255,0.8);">alvashms@gmail.com</a><a href="#contact" style="color:#76b900;font-weight:700;">Contact</a></div></div></div>
+  <header style="position:sticky;top:0;z-index:40;height:64px;background:#000;color:#fff;border-bottom:1px solid #1a1a1a">
+    <div class="nv-container" style="height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="#top" style="display:inline-flex;align-items:center;gap:10px;font-weight:700"><span style="width:14px;height:14px;background:#76b900;display:inline-block;border-radius:2px"></span><span>PVS</span></a>
+      <nav class="nv-nav" style="display:flex;gap:24px;font-size:15px;font-weight:700"></nav>
+      <div style="display:flex;gap:10px"><a href="#contact" class="nv-btn-primary" style="height:40px;font-size:14px">Get Started</a></div>
+    </div>
+  </header>
+
+  <div style="background:#f7f7f7;border-bottom:1px solid #cccccc;min-height:42px;display:flex;align-items:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#757575;"><div class="nv-container" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;"><span>PORTFOLIO / <strong style="color:#1a1a1a;">PVS</strong></span></div></div>
+
+  <main id="top">
+    <section class="nv-hero-grid-bg" style="color:#fff;padding:64px 0"><div class="nv-container ">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        
+        <h1 class="nv-display-xl">PVS</h1>
+        
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#contact" class="nv-btn-outline-dark">Contact</a></div>
+      </div>
+      
+    </div></section>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <section id="contact" style="padding:64px 0;background:#000;color:#fff"><div class="nv-container nv-contact-split">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:13px;font-weight:700;color:#76b900">DIRECT INQUIRY</span>
+        <h2 style="font-size:28px;font-weight:700">Ready to ship reliable systems?</h2>
+        <a href="mailto:alvashms@gmail.com" style="color:#76b900;font-weight:700">alvashms@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+          
+          
+          
+        </div>
+      </div>
+      <div style="background:#1a1a1a;border:1px solid #5e5e5e;border-radius:2px;padding:24px"><div id="nvNotice" style="display:none;margin-bottom:12px;padding:10px 14px;border:1px solid #76b900;color:#bff230;font-size:13px"></div><form id="nvForm" style="display:flex;flex-direction:column;gap:12px"><div class="nv-grid-2"><input id="nvName" class="nv-input" required placeholder="Your name" /><input id="nvEmail" type="email" class="nv-input" required placeholder="you@company.com" /></div><textarea id="nvMsg" rows="4" class="nv-input" style="height:auto;padding:12px" required placeholder="Project scope, timeline, or role details..."></textarea><button type="submit" id="nvBtn" class="nv-btn-primary">Get Started</button></form></div>
+    </div></section>
+  </main>
+
+  <footer style="background:#000;color:#757575;border-top:1px solid #5e5e5e;padding:28px 0"><div class="nv-container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;font-weight:700;text-transform:uppercase"><span>&copy; 2026 PVS</span><span>NVIDIA GRID PRO LAYOUT</span></div></footer>
+  <script>
+    (function(){
+      var form = document.getElementById("nvForm");
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var target = "alvashms@gmail.com";
+        var notice = document.getElementById("nvNotice");
+        var btn = document.getElementById("nvBtn");
+        var n = (document.getElementById("nvName") || {}).value || '';
+        var em = (document.getElementById("nvEmail") || {}).value || '';
+        var m = (document.getElementById("nvMsg") || {}).value || '';
+        if (!target) {
+          if (notice) { notice.style.display = 'block'; notice.textContent = 'No contact email configured.'; }
+          return;
+        }
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+        try {
+          var res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(target), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ _subject: "NVIDIA Grid Inquiry — PVS", _captcha: 'false', name: n.trim(), email: em.trim(), message: m.trim() })
+          });
+          if (res.ok) {
+            form.reset();
+            if (notice) { notice.style.display = 'block'; notice.textContent = 'Message sent successfully!'; }
+          } else {
+            throw new Error('send_failed');
+          }
+        } catch (err) {
+          if (notice) { notice.style.display = 'block'; notice.textContent = 'Please email ' + target + ' directly.'; }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "Get Started"; }
+        }
+      });
+    })();
+  </script>
+
+  <div data-campustry-attribution="campustry-in-v1" style="width:100%;background:#f4f4f4;border-top:1px solid #e0e0e0;padding:14px 20px;text-align:center;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;line-height:1.5;color:#525252;position:relative;z-index:30;box-sizing:border-box;"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;"><span style="font-weight:400;letter-spacing:0.01em;color:#525252;">Created by using</span><a href="https://campustry.in" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:4px;background:#edf5ff;color:#0f62fe;font-weight:600;text-decoration:none;letter-spacing:0.01em;border:1px solid #bfd7fe;"><span>Campustry.in</span><span aria-hidden="true" style="font-size:11px;">&#8599;</span></a></span></div>
+</body>
+</html>
